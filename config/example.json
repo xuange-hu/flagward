@@ -1,0 +1,6 @@
+{
+  "flags": [
+    {"name":"new_checkout","env":"prod","enabled":true,"rollout":10,"created":"2025-01-01","owner":"growth","security":false,"kill_switch":false},
+    {"name":"auth_v2","env":"prod","enabled":true,"rollout":40,"created":"2026-01-01","owner":"identity","security":true,"kill_switch":true}
+  ]
+}
