@@ -10,10 +10,29 @@ A flag is 'security' when it gates an auth, payment or permission control; parti
 
 ```bash
 cd flagward
-python -m pip install -e .
+python -m pip install "flagward @ git+https://github.com/xuange-hu/flagward@v1"
 python -m flagward --config config/example.json --src config
 python -m flagward --config config/example.json --src config --format json
 python -m flagward --config config/example.json --src config --max-age-days 90
+```
+
+第一条命令输出：
+
+```text
+flagward report
+  flags       : 2
+  references  : 1
+  files       : 1
+  findings    : 4
+  [critical] FW004 example.json:4 security flag partial rollout
+             evidence: flag=auth_v2 security=true rollout=40%
+  [medium  ] FW001 example.json:0 orphan flag
+             evidence: flag=auth_v2 never referenced
+  [medium  ] FW003 example.json:3 stale flag
+             evidence: flag=new_checkout age=723d limit=180d
+  [medium  ] FW003 example.json:4 stale flag
+             evidence: flag=auth_v2 age=358d limit=180d
+  note: source matching is syntactic; dynamic flag names require runtime telemetry
 ```
 
 ## 输出
