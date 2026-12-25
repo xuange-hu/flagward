@@ -131,6 +131,9 @@ def audit(config_path: str, src_root: str, max_age_days: int = 180) -> Report:
     if not isinstance(entries, list):
         report.errors.append(f"{config_path}: expected a JSON object with a 'flags' list")
         return report
+    if not os.path.exists(src_root):
+        report.errors.append(f"{src_root}: source path does not exist")
+        return report
 
     def add(rule_id: str, source: str, line: int, evidence: str) -> None:
         rule = RULE_BY_ID[rule_id]

@@ -88,3 +88,9 @@ def test_missing_input_exits_two(tmp_path):
     import importlib
     cli = importlib.import_module("flagward.__main__")
     assert cli.main(['--config', str(tmp_path / "missing-input"), '--src', str(tmp_path / "missing-input")]) == 2
+
+def test_missing_source_tree_is_error(tmp_path):
+    cfg = tmp_path / "flags.json"
+    cfg.write_text('{"flags": []}', encoding="utf-8")
+    report = audit(str(cfg), str(tmp_path / "no-src"))
+    assert report.errors
