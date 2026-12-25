@@ -41,7 +41,7 @@ flagward report
 ## 输出
 
 - text：人读报告，含每条 finding 的证据行与 note。
-- json：机器消费，字段与 text 来自同一对象；`--fail-on` 控制退出码。
+- json：机器消费，字段与 text 来自同一对象；`--fail-on` 控制 findings 退出码；解析或 I/O 错误固定退出 2。
 - 零命中时强制输出 note："未命中不等于安全"。
 
 ## 设计要点
